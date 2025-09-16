@@ -16,7 +16,7 @@ public class Main {
     System.err.println("Logs from your program will appear here!");
 
     // Uncomment this block to pass the first stage
-    // s
+    // 
     if (matchPattern(inputLine, pattern)) {
         System.exit(0);
     } else {
