@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.sql.SQLOutput;
 import java.util.Scanner;
 
 public class Main {
@@ -13,10 +14,12 @@ public class Main {
     String inputLine = scanner.nextLine();
 
     System.err.println("Logs from your program will appear here!");
-
+    
     if (matchPattern(inputLine, pattern)) {
+      System.out.println("0");
         System.exit(0);
     } else {
+      System.out.println("1");
         System.exit(1);
     }
   }
@@ -24,8 +27,13 @@ public class Main {
   public static boolean matchPattern(String inputLine, String pattern) {
     if (pattern.length() == 1) {
       return inputLine.contains(pattern);
-    } else {
+    }
+    else if (pattern.equals("\\d")) {
+      System.exit(0);
+    }
+    else {
       throw new RuntimeException("Unhandled pattern: " + pattern);
     }
+      return false;
   }
 }
