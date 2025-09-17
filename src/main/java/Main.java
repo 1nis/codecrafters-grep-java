@@ -16,10 +16,8 @@ public class Main {
     System.err.println("Logs from your program will appear here!");
     
     if (matchPattern(inputLine, pattern)) {
-      System.out.println("0");
         System.exit(0);
     } else {
-      System.out.println("1");
         System.exit(1);
     }
   }
@@ -29,7 +27,13 @@ public class Main {
       return inputLine.contains(pattern);
     }
     else if (pattern.equals("\\d")) {
-      System.exit(0);
+
+      for (char c : inputLine.toCharArray()) {
+        if (Character.isDigit(c)) {
+          return true;
+        }
+        return false;
+      }
     }
     else {
       throw new RuntimeException("Unhandled pattern: " + pattern);
